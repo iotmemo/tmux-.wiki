@@ -1,1 +1,1 @@
-Welcome to the tmux- wiki!
+只用得到少部分功能，右边少数几个常用命令
