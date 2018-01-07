@@ -1,19 +1,22 @@
-tmux的基本操作
+tmux 
 
-Prefix-Command前置操作：所有下面介绍的快捷键，都必须以前置操作开始。tmux默认的前置操作是CTRL+b。例如，我们想要新建一个窗体，就需要先在键盘上摁下CTRL+b，松开后再摁下n键。
+Prefix-Command前置操作，
+tmux默认的前置操作是CTRL+b
 
-下面所有的prefix均代表CTRL+b
+下面prefix均代表CTRL+b
 Session相关操作
 操作 	快捷键
 查看/切换session 	prefix s
 离开Session 	prefix d
 重命名当前Session 	prefix $
+
 Window相关操作
 操作 	快捷键
 新建窗口 	prefix c
 切换到上一个活动的窗口 	prefix space
 关闭一个窗口 	prefix &
 使用窗口号切换 	prefix 窗口号
+
 Pane相关操作
 操作 	快捷键
 切换到下一个窗格 	prefix o
@@ -21,3 +24,33 @@ Pane相关操作
 垂直拆分出一个新窗格 	prefix “
 水平拆分出一个新窗格 	prefix %
 暂时把一个窗体放到最大 	prefix z
+
+
+session 会话：session是一个特定的终端组合。输入tmux就可以打开一个新的session
+        tmux new -s session_name 创建一个叫做 session_name 的 tmux session
+        tmux attach -t session_name 重新开启叫做 session_name 的 tmux session
+        tmux switch -t session_name 转换到叫做 session_name 的 tmux session
+        tmux list-sessions / tmux ls 列出现有的所有 session
+        tmux detach 离开当前开启的 session
+        tmux kill-server 关闭所有 session
+window 窗口：session 中可以有不同的 window（但是同时只能看到一个 window）
+        tmux new-window 创建一个新的 window
+        tmux list-windows
+        tmux select-window -t :0-9 根据索引转到该 window
+        tmux rename-window 重命名当前 window
+pane 面板：window 中可以有不同的 pane（可以把 window 分成不同的部分）
+        tmux split-window 将 window 垂直划分为两个 pane
+        tmux split-window -h 将 window 水平划分为两个 pane
+        tmux swap-pane -[UDLR] 在指定的方向交换 pane
+        tmux select-pane -[UDLR] 在指定的方向选择下一个 pane
+
+
+自己的使用例 服务端udp2raw+udpspeeder
+tmux 
+prefix c  ./a.sh       # ./udp2raw_amd64 -s -l0.0.0.0:3161 -r 127.0.0.1:4161  -a -k "passwd" --raw-mode faketcp
+prefix c  ./b.sh       # ./speederv2_amd64 -s -l127.0.0.1:4161 -r127.0.0.1:1194 -f20:10 -k"passwd" --mode 0
+prefix c  ./c.sh       # iptables -t nat -A POSTROUTING -s 10.222.2.0/24 -j SNAT --to-source 45.67.89.10
+
+上面tmux常见操作参考复制自
+ttp://cenalulu.github.io/linux/tmux
+ttp://wdxtub.com/2016/03/30/tmux-guide
