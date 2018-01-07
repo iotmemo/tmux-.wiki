@@ -47,11 +47,14 @@ pane 面板：window 中可以有不同的 pane（可以把 window 分成不同�
 
 自己的使用例 服务端udp2raw+udpspeeder
 tmux 
-prefix c  ./a.sh       
+
+prefix c  ./a.sh
 ＃ ./udp2raw_amd64 -s -l0.0.0.0:3161 -r 127.0.0.1:4161  -a -k "passwd" --raw-mode faketcp
-prefix c  ./b.sh       
+
+prefix c  ./b.sh
 ＃ ./speederv2_amd64 -s -l127.0.0.1:4161 -r127.0.0.1:1194 -f20:10 -k"passwd" --mode 0
-prefix c  ./c.sh       
+
+prefix c  ./c.sh
 ＃ iptables -t nat -A POSTROUTING -s 10.222.2.0/24 -j SNAT --to-source 45.67.89.10
 
 上面tmux常见操作参考复制自
